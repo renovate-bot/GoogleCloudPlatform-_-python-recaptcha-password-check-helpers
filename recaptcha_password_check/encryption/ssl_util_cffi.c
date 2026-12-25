@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include <openssl/bn.h>
 #include <openssl/crypto.h>
 #include <openssl/ec.h>
@@ -21,3 +24,29 @@
 #include <openssl/evp.h>
 #include <openssl/pem.h>
 #include <openssl/rand.h>
+
+#ifndef OPENSSL_IS_BORINGSSL
+static int EC_hash_to_curve_p256_xmd_sha256_sswu(
+    const EC_GROUP* group, EC_POINT* out, const uint8_t* dst, size_t dst_len,
+    const uint8_t* msg, size_t msg_len) {
+  (void)group;
+  (void)out;
+  (void)dst;
+  (void)dst_len;
+  (void)msg;
+  (void)msg_len;
+  return 0;
+}
+
+static int EC_hash_to_curve_p384_xmd_sha384_sswu(
+    const EC_GROUP* group, EC_POINT* out, const uint8_t* dst, size_t dst_len,
+    const uint8_t* msg, size_t msg_len) {
+  (void)group;
+  (void)out;
+  (void)dst;
+  (void)dst_len;
+  (void)msg;
+  (void)msg_len;
+  return 0;
+}
+#endif

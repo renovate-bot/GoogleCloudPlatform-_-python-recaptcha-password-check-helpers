@@ -16,6 +16,8 @@
 
 """A list of supported elliptic curves."""
 
+from typing import ClassVar
+
 
 class SupportedCurve:
   """A SupportedCurve helper class.
@@ -24,6 +26,10 @@ class SupportedCurve:
   the OpenSSL enum in openssl/ec.h.
   """
 
+  SECP256R1: ClassVar['SupportedCurve']
+  SECP384R1: ClassVar['SupportedCurve']
+  SECP521R1: ClassVar['SupportedCurve']
+
   def __init__(self, curve_name: str, curve_id: int):
     self.curve_name = curve_name
     self.id = curve_id
@@ -31,3 +37,4 @@ class SupportedCurve:
 
 SupportedCurve.SECP256R1 = SupportedCurve('secp256r1', 415)
 SupportedCurve.SECP384R1 = SupportedCurve('secp384r1', 715)
+SupportedCurve.SECP521R1 = SupportedCurve('secp521r1', 716)

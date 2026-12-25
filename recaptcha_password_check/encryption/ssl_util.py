@@ -236,6 +236,10 @@ def RandomOracle(x: Union[int, bytes], max_value: int,
   """
   if hash_type is None:
     hash_type = HashType.SHA512
+  if hash_type.bit_length <= 0:
+    raise ValueError(
+        f'Hash type {hash_type.name} is not supported by RandomOracle.'
+    )
   output_bit_length = max_value.bit_length() + hash_type.bit_length
   iter_count = int(math.ceil(float(output_bit_length) / hash_type.bit_length))
   if iter_count > 255:
